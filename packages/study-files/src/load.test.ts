@@ -282,6 +282,7 @@ test("the map task loads, its rounds written out as stages", async () => {
   const after = (n: number) => [`round-${n}`, `change-${n}`, `score-${n}`, `judge-${n}`];
   expect(result.study.flow.map((stage) => stage.key)).toEqual([
     "consent",
+    "before",
     "lobby",
     "partner",
     "channel-1",

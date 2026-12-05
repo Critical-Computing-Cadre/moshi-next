@@ -254,6 +254,17 @@ async function afterRound(pages: Page[], round: number) {
   for (const page of pages) await answerJudge(page);
 }
 
+/** The short pre-task survey, before the lobby. */
+async function answerBefore(page: Page) {
+  await expect(page.getByTestId("question-age")).toBeVisible();
+  await pick(page, "age", "25-34");
+  await pick(page, "gender", "not-say");
+  await pick(page, "education", "bachelor");
+  await pick(page, "ai-writing", "weekly");
+  await pick(page, "translation", "never");
+  await next(page);
+}
+
 /** The end-of-session questions, in the Report's order. */
 async function answerEnd(page: Page) {
   await expect(page.getByTestId("question-purpose")).toBeVisible();
@@ -310,6 +321,7 @@ test("two people through the map task: told, checked, labelled, four rounds with
   for (const page of [a, b]) {
     await expect(heading(page, "Find the route")).toBeVisible();
     await next(page);
+    await answerBefore(page);
   }
   for (const page of [a, b]) {
     await expect(heading(page, "You have a partner")).toBeVisible();
@@ -575,6 +587,7 @@ test("a plain-first pair is told the rewriter is off, skips the first check, and
   for (const page of both) {
     await expect(heading(page, "Find the route")).toBeVisible();
     await next(page);
+    await answerBefore(page);
   }
   for (const page of both) {
     await expect(heading(page, "You have a partner")).toBeVisible();
@@ -643,6 +656,7 @@ test("the giver's typo reaches the follower corrected, stays as typed for the gi
   for (const page of [a, b]) {
     await expect(heading(page, "Find the route")).toBeVisible();
     await next(page);
+    await answerBefore(page);
   }
   for (const page of [a, b]) {
     await expect(heading(page, "You have a partner")).toBeVisible();
@@ -701,6 +715,7 @@ async function toChecked(pages: Page[]) {
   for (const page of pages) {
     await expect(heading(page, "Find the route")).toBeVisible();
     await next(page);
+    await answerBefore(page);
   }
   for (const page of pages) {
     await expect(heading(page, "You have a partner")).toBeVisible();
@@ -774,6 +789,7 @@ test("a partner leaves in round 2 and the world is replaced; another pair's repo
   for (const person of second) {
     await expect(heading(person.page, "Find the route")).toBeVisible();
     await next(person.page);
+    await answerBefore(person.page);
   }
   for (const person of second) {
     await expect(heading(person.page, "You have a partner")).toBeVisible();

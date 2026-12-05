@@ -1,4 +1,5 @@
 import type { StudyDefinition } from "@eutropia/core";
+import type { TestClient } from "./test-client.ts";
 
 /**
  * A study with no delay on messages, for tests of other things that don't want to wait. A
@@ -32,7 +33,19 @@ type Answers = Record<string, string | number | Record<string, number>>;
  * and `judge` after a main round, and `end` for the end survey. The judge answers leave no note
  * and ask nothing of the partner, so nothing is held.
  */
-export const MAP_TASK_ANSWERS: { change: Answers; judge: Answers; end: Answers } = {
+export const MAP_TASK_ANSWERS: {
+  before: Answers;
+  change: Answers;
+  judge: Answers;
+  end: Answers;
+} = {
+  before: {
+    age: "25-34",
+    gender: "not-say",
+    education: "bachelor",
+    "ai-writing": "weekly",
+    translation: "never",
+  },
   change: { "changed-mine": 10, "changed-partner": 20, "changed-meta": 15, distortion: 2 },
   judge: {
     outcome: 5,
@@ -70,3 +83,11 @@ export const MAP_TASK_ANSWERS: { change: Answers; judge: Answers; end: Answers }
     "outside-ai": "no",
   },
 };
+
+/** Through the map-task example's consent and its pre-task survey, on to the lobby. */
+export async function pastConsent(client: TestClient, withinMs = 5000): Promise<void> {
+  await client.waitForStage("consent", withinMs);
+  client.continueFrom("consent");
+  await client.waitForStage("before", withinMs);
+  client.answer("before", MAP_TASK_ANSWERS.before);
+}

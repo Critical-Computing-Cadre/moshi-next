@@ -392,6 +392,169 @@
       "decline": "I don't want to take part"
     },
     {
+      "key": "before",
+      "step": "questions",
+      "title": "Before you start",
+      "questions": [
+        {
+          "key": "age",
+          "text": "How old are you?",
+          "optional": false,
+          "kind": "choice",
+          "options": [
+            {
+              "key": "18-24",
+              "text": "18 to 24"
+            },
+            {
+              "key": "25-34",
+              "text": "25 to 34"
+            },
+            {
+              "key": "35-44",
+              "text": "35 to 44"
+            },
+            {
+              "key": "45-54",
+              "text": "45 to 54"
+            },
+            {
+              "key": "55-64",
+              "text": "55 to 64"
+            },
+            {
+              "key": "65-plus",
+              "text": "65 or older"
+            },
+            {
+              "key": "not-say",
+              "text": "Prefer not to say"
+            }
+          ]
+        },
+        {
+          "key": "gender",
+          "text": "What gender do you identify with?",
+          "optional": false,
+          "kind": "choice",
+          "options": [
+            {
+              "key": "female",
+              "text": "Female"
+            },
+            {
+              "key": "male",
+              "text": "Male"
+            },
+            {
+              "key": "non-binary",
+              "text": "Non-binary"
+            },
+            {
+              "key": "self-describe",
+              "text": "I describe it another way"
+            },
+            {
+              "key": "not-say",
+              "text": "Prefer not to say"
+            }
+          ]
+        },
+        {
+          "key": "education",
+          "text": "What's the highest level of education you've completed?",
+          "optional": false,
+          "kind": "choice",
+          "options": [
+            {
+              "key": "below-high-school",
+              "text": "Less than high school"
+            },
+            {
+              "key": "high-school",
+              "text": "High school diploma or equivalent"
+            },
+            {
+              "key": "some-college",
+              "text": "Some college, no degree"
+            },
+            {
+              "key": "associate",
+              "text": "Associate degree"
+            },
+            {
+              "key": "bachelor",
+              "text": "Bachelor's degree"
+            },
+            {
+              "key": "graduate",
+              "text": "Master's, doctoral or professional degree"
+            },
+            {
+              "key": "not-say",
+              "text": "Prefer not to say"
+            }
+          ]
+        },
+        {
+          "key": "ai-writing",
+          "text": "In the past three months, how often have you used AI tools to help write or edit text?",
+          "optional": false,
+          "kind": "choice",
+          "options": [
+            {
+              "key": "never",
+              "text": "Never"
+            },
+            {
+              "key": "monthly",
+              "text": "Less than once a month"
+            },
+            {
+              "key": "weekly",
+              "text": "About once a week"
+            },
+            {
+              "key": "often",
+              "text": "Several times a week"
+            },
+            {
+              "key": "daily",
+              "text": "Every day"
+            }
+          ]
+        },
+        {
+          "key": "translation",
+          "text": "In the past three months, how often have you used machine translation, such as an app that translates text?",
+          "optional": false,
+          "kind": "choice",
+          "options": [
+            {
+              "key": "never",
+              "text": "Never"
+            },
+            {
+              "key": "monthly",
+              "text": "Less than once a month"
+            },
+            {
+              "key": "weekly",
+              "text": "About once a week"
+            },
+            {
+              "key": "often",
+              "text": "Several times a week"
+            },
+            {
+              "key": "daily",
+              "text": "Every day"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "lobby",
       "step": "lobby",
       "waitSeconds": 300,

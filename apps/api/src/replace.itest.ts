@@ -27,7 +27,7 @@ import {
   enterByStudy,
   type TestClient,
 } from "./test-client.ts";
-import { MAP_TASK_ANSWERS, withNoDelay } from "./test-studies.ts";
+import { MAP_TASK_ANSWERS, pastConsent, withNoDelay } from "./test-studies.ts";
 
 const example = path.resolve(import.meta.dirname, "../../../studies/examples/map-task");
 const GRACE = 5;
@@ -149,8 +149,7 @@ async function matched(l: Launch) {
   const a = await arrive(one, l.code);
   const b = await arrive(two, l.code);
   for (const who of [a, b]) {
-    await who.client.waitForStage("consent", 5000);
-    who.client.continueFrom("consent");
+    await pastConsent(who.client);
   }
   for (const who of [a, b]) await who.client.waitForStage("partner", 5000);
   return { a, b, world: await worldOf(a.id) };
@@ -325,8 +324,7 @@ test("two copies matching pairs as one replacement waits: exactly one world take
     arrive(two, l.code),
     arrive(two, l.code),
   ]);
-  for (const who of people) await who.client.waitForStage("consent", 5000);
-  for (const who of people) who.client.continueFrom("consent");
+  for (const who of people) await pastConsent(who.client);
   for (const who of people) await who.client.waitForStage("partner", 5000);
 
   const made = await t.db

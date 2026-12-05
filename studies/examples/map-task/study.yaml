@@ -171,6 +171,8 @@ flow:
     page: pages/consent.md
     button: I agree
     decline: I don't want to take part
+  # The short pre-task survey, before the lobby (Report §3.6).
+  - { step: questions, key: before, questions: questions/before.yaml }
   - { step: lobby, key: lobby, waitSeconds: 300, page: pages/lobby.md }
   - { step: page, key: partner, page: pages/partner.md }
   # What the channel is like in the first block, then a question to check it was understood.

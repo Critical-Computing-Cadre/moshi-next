@@ -21,7 +21,7 @@ import {
   enterByStudy,
   type TestClient,
 } from "../test-client.ts";
-import { MAP_TASK_ANSWERS, withNoDelay } from "../test-studies.ts";
+import { MAP_TASK_ANSWERS, pastConsent, withNoDelay } from "../test-studies.ts";
 import { inWorld, putOn } from "./advance.ts";
 
 const COMPLETE = "https://prolific.test/submissions/complete";
@@ -108,7 +108,8 @@ async function inPractice(options: Options = {}): Promise<Pair> {
   const l = await launched(options);
   const a = await arrive(one, l.code);
   const b = await arrive(two, l.code);
-  for (const stage of ["consent", "partner", "channel-1"]) {
+  for (const person of [a, b]) await pastConsent(person.client);
+  for (const stage of ["partner", "channel-1"]) {
     for (const person of [a, b]) {
       await person.client.waitForStage(stage, 5000);
       person.client.continueFrom(stage);

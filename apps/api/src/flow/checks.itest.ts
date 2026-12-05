@@ -24,7 +24,7 @@ import {
   enterByStudy,
   type TestClient,
 } from "../test-client.ts";
-import { withNoDelay } from "../test-studies.ts";
+import { pastConsent, withNoDelay } from "../test-studies.ts";
 import { inWorld, putOn } from "./advance.ts";
 import { viewOf } from "./view.ts";
 
@@ -96,8 +96,7 @@ async function join(session: string) {
 async function atTelling(w: World) {
   const session = await sessionFor(w.seatOf("a").token);
   const client = await join(session);
-  await client.waitForStage("consent", 5000);
-  client.continueFrom("consent");
+  await pastConsent(client);
   await client.waitForStage("partner", 5000);
   client.continueFrom("partner");
   await client.waitForStage("channel-1", 5000);

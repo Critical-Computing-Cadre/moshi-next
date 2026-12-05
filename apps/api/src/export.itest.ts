@@ -27,7 +27,7 @@ import {
   enterByStudy,
   type TestClient,
 } from "./test-client.ts";
-import { MAP_TASK_ANSWERS, withNoDelay } from "./test-studies.ts";
+import { MAP_TASK_ANSWERS, pastConsent, withNoDelay } from "./test-studies.ts";
 
 let t: TestDb;
 let model: StandIn;
@@ -407,7 +407,8 @@ test("rounds and strokes export with their reasons, scores and points", async ()
 
   const a = await arrive(launch.code, "rounds-a");
   const b = await arrive(launch.code, "rounds-b");
-  for (const stage of ["consent", "partner", "channel-1"]) {
+  for (const client of [a, b]) await pastConsent(client);
+  for (const stage of ["partner", "channel-1"]) {
     for (const client of [a, b]) {
       await client.waitForStage(stage, 5000);
       client.continueFrom(stage);
@@ -523,7 +524,8 @@ test("channel states and checks export, and the labels follow the states", async
 
   const a = await arrive(launch.code, "states-a");
   const b = await arrive(launch.code, "states-b");
-  for (const stage of ["consent", "partner", "channel-1"]) {
+  for (const client of [a, b]) await pastConsent(client);
+  for (const stage of ["partner", "channel-1"]) {
     for (const client of [a, b]) {
       await client.waitForStage(stage, 5000);
       client.continueFrom(stage);

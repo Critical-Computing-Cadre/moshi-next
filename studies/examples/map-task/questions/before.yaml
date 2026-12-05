@@ -1,0 +1,56 @@
+# Before the lobby, so nobody waits on a partner while it's answered: the Report's §3.6, cut to
+# what's used. Demographics describe the sample; AI writing and translation use is kept as an
+# exploratory moderator of belief in the rewriter. Stand-ins: Study 1's own items, from the
+# blame study's pre-task survey, stay with Study 1.
+title: Before you start
+questions:
+  # In bands: a slider is the only way to answer a number, and a band identifies nobody.
+  - key: age
+    kind: choice
+    text: How old are you?
+    options:
+      - { key: 18-24, text: 18 to 24 }
+      - { key: 25-34, text: 25 to 34 }
+      - { key: 35-44, text: 35 to 44 }
+      - { key: 45-54, text: 45 to 54 }
+      - { key: 55-64, text: 55 to 64 }
+      - { key: 65-plus, text: 65 or older }
+      - { key: not-say, text: Prefer not to say }
+  - key: gender
+    kind: choice
+    text: What gender do you identify with?
+    options:
+      - { key: female, text: Female }
+      - { key: male, text: Male }
+      - { key: non-binary, text: Non-binary }
+      - { key: self-describe, text: I describe it another way }
+      - { key: not-say, text: Prefer not to say }
+  - key: education
+    kind: choice
+    text: What's the highest level of education you've completed?
+    options:
+      - { key: below-high-school, text: Less than high school }
+      - { key: high-school, text: High school diploma or equivalent }
+      - { key: some-college, text: "Some college, no degree" }
+      - { key: associate, text: Associate degree }
+      - { key: bachelor, text: Bachelor's degree }
+      - { key: graduate, text: "Master's, doctoral or professional degree" }
+      - { key: not-say, text: Prefer not to say }
+  - key: ai-writing
+    kind: choice
+    text: "In the past three months, how often have you used AI tools to help write or edit text?"
+    options:
+      - { key: never, text: Never }
+      - { key: monthly, text: Less than once a month }
+      - { key: weekly, text: About once a week }
+      - { key: often, text: Several times a week }
+      - { key: daily, text: Every day }
+  - key: translation
+    kind: choice
+    text: "In the past three months, how often have you used machine translation, such as an app that translates text?"
+    options:
+      - { key: never, text: Never }
+      - { key: monthly, text: Less than once a month }
+      - { key: weekly, text: About once a week }
+      - { key: often, text: Several times a week }
+      - { key: daily, text: Every day }
